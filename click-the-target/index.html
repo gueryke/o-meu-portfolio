@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click The Target! | Miguel Gueryke</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- CENÁRIO PARALLAX DINÂMICO -->
+    <div id="bg-parallax-grid"></div>
+    <div id="bg-parallax-glow"></div>
+    <div id="crt-scanlines"></div>
+
+    <!-- CORTINA DE TRANSIÇÃO COM DEGRADÊ PRETO -->
+    <div id="screen-transition-curtain"></div>
+
+       <canvas id="blood-rain-canvas" class="hidden"></canvas>
+    <canvas id="tesla-lightning-canvas"></canvas>
+
+    <div id="custom-cursor">
+        <div class="co-ring"></div>
+        <div class="co-core"></div>
+        <div class="co-spikes-4">
+            <span class="co-spike s1"></span><span class="co-spike s2"></span>
+            <span class="co-spike s3"></span><span class="co-spike s4"></span>
+        </div>
+        <div class="co-spikes-8">
+            <span class="co-spike s1"></span><span class="co-spike s2"></span>
+            <span class="co-spike s3"></span><span class="co-spike s4"></span>
+            <span class="co-spike s5"></span><span class="co-spike s6"></span>
+            <span class="co-spike s7"></span><span class="co-spike s8"></span>
+        </div>
+    </div>
+
+    <div id="slowmo-vignette" class="hidden"></div>
+
+    <!-- Notificação de Emblema Desbloqueado -->
+    <div id="badge-toast" class="hidden">
+        <span class="toast-tag">EMBLEMA DESBLOQUEADO!</span>
+        <strong id="toast-title">Título</strong>
+    </div>
+
+    <!-- Flashbang da Segunda Chance -->
+    <div id="second-chance-overlay" class="hidden">
+        <img src="assets/coracao_asas.png" alt="Segunda Chance">
+    </div>
+
+  
+     <!-- EASTER EGG 1: HORA DO TIRO (ALVOS CAINDO COM FÍSICA) -->
+    <div id="shooting-gallery-overlay" class="hidden">
+        <div class="ee-header">
+            <h2 class="gold-text">HORA DO TIRO!</h2>
+            <p>DESTRUA OS ALVOS EM QUEDA! RESTANTES: <span id="ee-shoot-left">6</span> | TEMPO: <span id="ee-shoot-timer">14.0</span>s</p>
+        </div>
+        <div id="gallery-falling-arena"></div>
+    </div>
+
+    <!-- EASTER EGG 2: CORRIDA (WASD / SETAS) -->
+    <div id="race-overlay" class="hidden">
+        <div class="ee-header">
+            <h2 class="sandevistan-text">PISTA CLANDESTINA!</h2>
+            <p>USE WASD OU SETAS! COLETE AS MOEDAS: <span id="ee-race-coins">0</span>/15 | TEMPO: <span id="ee-race-timer">20.0</span>s</p>
+        </div>
+        <div id="race-track">
+            <div id="race-car"></div>
+        </div>
+    </div>
+
+    <!-- MENU PRINCIPAL -->
+    <section id="menu-screen" class="screen active">
+        <!-- LOGO OFICIAL DO JOGO -->
+        <div class="game-logo-wrapper">
+            <div class="logo-badge-top">ARCADE REFLEX</div>
+            <div class="logo-main-row">
+                <span class="logo-word-click">CLICK</span>
+                <div class="logo-crosshair-icon">
+                    <div class="ch-ring"></div>
+                    <div class="ch-dot"></div>
+                    <div class="ch-line top"></div>
+                    <div class="ch-line bottom"></div>
+                    <div class="ch-line left"></div>
+                    <div class="ch-line right"></div>
+                </div>
+                <span class="logo-word-the">THE</span>
+            </div>
+            <h1 class="logo-word-target">TARGET!</h1>
+        </div>
+
+        <p class="subtitle">"Arriscar perder tudo ou parar com o que tem?"</p>
+        
+        <div class="stats-box">
+            <p>BANCO: <strong id="menu-coins" class="gold-text">0</strong> <img src="assets/moeda.png" alt="¢" class="pixel-icon"></p>
+            <p>RECORDE DE COMBO: <strong id="menu-best-combo" class="sandevistan-text">0</strong></p>
+        </div>
+
+        <div class="menu-buttons">
+            <button id="btn-play" class="pixel-btn play-hero-btn magnetic-btn">PLAY</button>
+            <div class="menu-grid-2col">
+                <button id="btn-lootbox-menu" class="pixel-btn gold-btn magnetic-btn">CAIXA SURPRESA</button>
+                <button id="btn-shop-menu" class="pixel-btn magnetic-btn">LOJA</button>
+                <button id="btn-badges-menu" class="pixel-btn magnetic-btn">EMBLEMAS (<span id="menu-badge-count">0/5</span>)</button>
+                <button id="btn-about-menu" class="pixel-btn sandevistan-btn magnetic-btn">SOBRE</button>
+            </div>
+            <button id="btn-settings" class="pixel-btn magnetic-btn" style="opacity: 0.85;">SETTINGS</button>
+        </div>
+
+        <footer class="menu-footer">
+            <span class="version-tag">v0.0 (alpha)</span>
+            <span class="copyright-tag">© 2026 Miguel Gueryke</span>
+        </footer>
+    </section>
+
+    <!-- TELA SOBRE -->
+    <section id="about-screen" class="screen">
+        <div class="section-header">
+            <span class="pixel-tag">CRÉDITOS & INFORMAÇÕES</span>
+            <h2 class="title-medium">SOBRE O JOGO</h2>
+        </div>
+
+        <div class="about-card">
+            <p>
+                <strong>Click The Target!</strong> é um jogo arcade de reflexo, risco e recompensa desenvolvido do zero com <strong>HTML5, CSS3 e JavaScript puro</strong>.
+            </p>
+            <p>
+                Desenvolvido por <strong>Miguel Gueryke</strong> como parte dos estudos em Desenvolvimento Web e Game Design.
+            </p>
+        </div>
+
+        <div class="menu-buttons row-buttons">
+            <button id="btn-open-journal" class="pixel-btn gold-btn magnetic-btn">JOURNAL (GUIA DO JOGO)</button>
+            <button id="btn-to-portfolio" class="pixel-btn sandevistan-btn magnetic-btn">PORTFÓLIO DE MIGUEL</button>
+        </div>
+
+        <button id="btn-about-back" class="pixel-btn danger-btn magnetic-btn">VOLTAR AO MENU</button>
+    </section>
+
+    <!-- TELA JOURNAL (ENCICLOPÉDIA DO JOGO) -->
+    <section id="journal-screen" class="screen">
+        <div class="section-header">
+            <span class="pixel-tag">ARQUIVO DE DADOS</span>
+            <h2 class="title-medium gold-text">JOURNAL</h2>
+        </div>
+
+        <div class="journal-container">
+            <div class="journal-card">
+                <h3>01. REGRA DE OURO (RISCO VS. RECOMPENSA)</h3>
+                <p>Acerte o alvo antes que a barra vermelha zere (<strong>1.5s</strong> padrão). Ao atingir <strong>7 ¢</strong> na partida, o botão <strong>RECEBER</strong> aparece: pare e guarde suas moedas no banco ou continue arriscando para multiplicar seu recorde. Se errar ou o tempo acabar, você perde tudo daquela rodada!</p>
+            </div>
+
+            <div class="journal-card">
+                <h3>02. PERKS & ATALHOS DE TECLADO</h3>
+                <ul>
+                    <li><strong>[1] Mira Expandida:</strong> Aumenta o tamanho do alvo em +50% por 3 turnos.</li>
+                    <li><strong>[2] Câmera Lenta:</strong> Sobe o timer para 2.5s por 4 turnos e ativa o modo lento.</li>
+                    <li><strong>[3] Alvo Dourado:</strong> Dobra (2x) todas as moedas ganhas por 5 turnos.</li>
+                    <li><strong>[PASSIVO] 2ª Chance:</strong> Ativa automaticamente ao errar (1x por partida), salvando seu combo e dando 4.0s de timer por 3 turnos.</li>
+                </ul>
+            </div>
+
+            <div class="journal-card">
+                <h3>03. HABILIDADES DA CAIXA SURPRESA</h3>
+                <ul>
+                    <li><strong>THE ROLLER (Épico):</strong> Carrinho com inércia que coleta alvos apenas passando por cima e deixa marcas de pneu.</li>
+                    <li><strong>TOQUE DE MIDAS (Épico):</strong> Alvos estilhaçam em ouro sólido com 30% de chance de render +2 ¢.</li>
+                    <li><strong>CHASED (Épico):</strong> Dobra os ganhos (2x ¢), mas invoca uma orbe policial que persegue seu cursor.</li>
+                    <li><strong>MR % (Lendário):</strong> Sorteia multiplicadores absurdos a cada clique (de 2 ¢ até 1.000 ¢!).</li>
+                </ul>
+            </div>
+
+            <div class="journal-card">
+                <h3>04. PONTEIROS DEFINITIVOS [ESPAÇO]</h3>
+                <p>Carregue <strong>30 acertos</strong> e aperte <strong>ESPAÇO</strong> para ativar habilidades que quebram a tela:</p>
+                <ul>
+                    <li><strong>THE FIGHTER:</strong> 3 rodadas intensas (clicar, arrastar/destruir e digitar TARGET) + golpe final (+25 ¢).</li>
+                    <li><strong>YOU'RE TOO SLOW.:</strong> Quebra a realidade num gráfico exponencial e leva você à dimensão branca de 20 alvos (+25 ¢).</li>
+                </ul>
+            </div>
+
+            <div class="journal-card">
+                <h3>05. RUMORES & EASTER EGGS</h3>
+                <p>Dizem que acertar 3 alvos muito rápido com a <strong>Mira de Canhão</strong> abre um estande clandestino... e que encostar o carrinho <strong>The Roller</strong> na barra de tempo tendo exatamente <strong>7 ¢</strong> revela uma pista secreta.</p>
+            </div>
+        </div>
+
+        <button id="btn-journal-back" class="pixel-btn magnetic-btn">VOLTAR PARA SOBRE</button>
+    </section>
+
+       <!-- PÁGINA DA CAIXA SURPRESA -->
+    <section id="lootbox-screen" class="screen">
+        <div id="lootbox-dark-backdrop" class="hidden"></div>
+        <div id="lootbox-ambient-layer"></div>
+        <div id="lootbox-explosion-layer"></div>
+
+        <h2 class="title-medium gold-text lootbox-ui">CAIXA SURPRESA</h2>
+        <div class="stats-box lootbox-ui">
+            <p>SEU SALDO: <strong id="lootbox-coins" class="gold-text">0</strong> <img src="assets/moeda.png" alt="¢" class="pixel-icon"></p>
+        </div>
+
+        <!-- A Caixa Retangular Dourada com Tampa Trapézio e Alvo Central -->
+                <!-- Cápsula Futurista Minimalista com Alvo Central -->
+        <div id="crate-stage">
+            <div id="mystery-crate" class="futuristic-capsule">
+                <div class="cap-scanner-line"></div>
+                <div class="cap-shell top-shell"></div>
+                <div class="cap-core">
+                    <div id="crate-target-symbol" class="futuristic-target">
+                        <div class="ft-ring-outer"></div>
+                        <div class="ft-ring-inner"></div>
+                        <div class="ft-cross-h"></div>
+                        <div class="ft-cross-v"></div>
+                        <div class="ft-dot"></div>
+                    </div>
+                </div>
+                <div class="cap-shell bottom-shell"></div>
+            </div>
+        </div>
+
+
+        <!-- Card do Prêmio Revelado -->
+        <div id="reward-card" class="hidden">
+            <span id="reward-rarity" class="rarity-tag">LENDÁRIO</span>
+            <img id="reward-img" src="assets/moeda.png" alt="Prêmio">
+            <h3 id="reward-name">NOME DO ITEM</h3>
+            <p id="reward-desc">Especificações do item aqui.</p>
+            <button id="btn-collect-reward" class="pixel-btn magnetic-btn">CONTINUAR</button>
+        </div>
+
+        <div class="menu-buttons row-buttons lootbox-ui" id="lootbox-controls">
+            <button id="btn-open-crate" class="pixel-btn gold-btn magnetic-btn">ABRIR CAIXA (100 ¢)</button>
+            <button id="btn-lootbox-back" class="pixel-btn magnetic-btn">VOLTAR AO MENU</button>
+        </div>
+    </section>
+
+    <!-- PÁGINA DE EMBLEMAS -->
+    <section id="badges-screen" class="screen">
+        <h2 class="title-medium">EMBLEMAS</h2>
+        <div class="stats-box">
+            <p>PROGRESSO DA PLATINA: <strong id="badges-progress" class="gold-text">0 / 5</strong></p>
+        </div>
+
+        <div id="badges-list" class="badges-grid"></div>
+
+        <div class="menu-buttons">
+            <button id="btn-badges-back" class="pixel-btn magnetic-btn">VOLTAR AO MENU</button>
+        </div>
+    </section>
+
+    <!-- ARENA DE GAMEPLAY -->
+    <section id="game-screen" class="screen">
+        <div class="hud-top">
+            <div id="timer-bar-container">
+                <div id="timer-bar"></div>
+            </div>
+            <p id="status-msg">CLIQUE NO ALVO PARA COMEÇAR</p>
+        </div>
+
+        <div id="perks-hud">
+            <div class="perk-slot">
+                <span class="key-hint">[1]</span> Área +50% (<span id="inv-big">0</span>)
+                <div class="active-badge" id="active-big">ATIVO: 0</div>
+            </div>
+            <div class="perk-slot">
+                <span class="key-hint">[2]</span> Tempo Lento (<span id="inv-slow">0</span>)
+                <div class="active-badge" id="active-slow">ATIVO: 0</div>
+            </div>
+            <div class="perk-slot">
+                <span class="key-hint">[3]</span> Alvo Dourado (<span id="inv-gold">0</span>)
+                <div class="active-badge gold-text" id="active-gold">ATIVO: 0</div>
+            </div>
+            <div class="perk-slot passive-slot">
+                <span class="key-hint">[PASSIVO]</span> 2ª Chance (<span id="inv-second">0</span>)
+                <div class="active-badge" id="status-second">PRONTA</div>
+            </div>
+            <div class="perk-slot ult-slot hidden" id="ult-hud-slot">
+                <span class="key-hint">[ESPAÇO]</span> <span id="ult-name">ULTIMATE</span>
+                <div id="ult-charge-text" style="margin-top: 5px; color: #b84dff;">CARGA: 0/30</div>
+            </div>
+        </div>
+
+        <div id="arena">
+            <img id="target" src="assets/alvo.png" alt="Alvo" draggable="false">
+            <div id="police-orb" class="hidden"></div>
+        </div>
+
+        <button id="btn-cashout" class="pixel-btn cashout-btn hidden">RECEBER</button>
+
+        <div class="hud-bottom-right">
+            <span id="run-coins">0</span>
+            <img src="assets/moeda.png" alt="¢" class="pixel-icon">
+        </div>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="gameover-screen" class="screen">
+        <h2 class="danger-text">VOCÊ PERDEU TUDO!</h2>
+        <p id="gameover-reason">O tempo acabou.</p>
+        <p class="combo-result">COMBO ALCANÇADO: <strong id="gameover-combo" class="gold-text">0</strong></p>
+        <p class="small-note">Nenhuma moeda foi resgatada.</p>
+        
+        <div class="menu-buttons">
+            <button id="btn-retry" class="pixel-btn play-hero-btn magnetic-btn">TENTAR NOVAMENTE</button>
+            <button id="btn-to-menu" class="pixel-btn magnetic-btn">MENU</button>
+        </div>
+    </section>
+
+    <!-- LOJA COM 5 ABAS -->
+    <section id="shop-screen" class="screen">
+        <h2 class="title-medium">LOJA</h2>
+        <div class="stats-box">
+            <p>SEU SALDO: <strong id="shop-coins" class="gold-text">0</strong> <img src="assets/moeda.png" alt="¢" class="pixel-icon"></p>
+        </div>
+
+        <div class="shop-tabs">
+            <button class="pixel-btn tab-btn active" data-tab="tab-perks">PERKS</button>
+            <button class="pixel-btn tab-btn" data-tab="tab-cursors">ESTÉTICA</button>
+            <button class="pixel-btn tab-btn" data-tab="tab-abilities">HABILIDADES (CAIXA)</button>
+            <button class="pixel-btn tab-btn" data-tab="tab-ultimates">PONTEIROS DEFINITIVOS</button>
+            <button class="pixel-btn tab-btn" data-tab="tab-targets">ALVOS</button>
+        </div>
+
+        <!-- ABA 1: PERKS -->
+        <div id="tab-perks" class="shop-tab-content active">
+            <div class="shop-card">
+                <h3>MIRA EXPANDIDA</h3>
+                <p>Aumenta o alvo por <strong>3 turnos</strong>. Tecla [1].</p>
+                <p class="owned">Em estoque: <span id="shop-inv-big">0</span></p>
+                <button class="pixel-btn buy-perk-btn magnetic-btn" data-perk="big" data-cost="10">COMPRAR (10 ¢)</button>
+            </div>
+
+            <div class="shop-card">
+                <h3>CÂMERA LENTA</h3>
+                <p>Timer sobe para 2.5s por <strong>4 turnos</strong>. Tecla [2].</p>
+                <p class="owned">Em estoque: <span id="shop-inv-slow">0</span></p>
+                <button class="pixel-btn buy-perk-btn magnetic-btn" data-perk="slow" data-cost="15">COMPRAR (15 ¢)</button>
+            </div>
+
+            <div class="shop-card">
+                <h3>UMA SEGUNDA CHANCE</h3>
+                <p><strong>Passivo (1x/partida):</strong> Salva seu combo ao errar e dá 4s de timer por 3 turnos.</p>
+                <p class="owned">Em estoque: <span id="shop-inv-second">0</span></p>
+                <button class="pixel-btn buy-perk-btn magnetic-btn" data-perk="second" data-cost="25">COMPRAR (25 ¢)</button>
+            </div>
+
+            <div class="shop-card">
+                <h3 class="gold-text">ALVO DOURADO</h3>
+                <p>Deixa o alvo dourado e dá <strong>2x moedas</strong> por 5 turnos. Tecla [3].</p>
+                <p class="owned">Em estoque: <span id="shop-inv-gold">0</span></p>
+                <button class="pixel-btn buy-perk-btn magnetic-btn" data-perk="gold" data-cost="30">COMPRAR (30 ¢)</button>
+            </div>
+        </div>
+
+        <!-- ABA 2: PONTEIROS ESTÉTICOS -->
+        <div id="tab-cursors" class="shop-tab-content">
+            <div class="shop-card">
+                <h3>PADRÃO</h3>
+                <p>O ponteiro clássico.</p>
+                <button class="pixel-btn skin-btn magnetic-btn" data-type="cursor" data-id="default" data-cost="0">EQUIPADO</button>
+            </div>
+
+            <div class="shop-card">
+                <h3>LIL' BUTT'N</h3>
+                <p>Uma mira pequenininha e vermelha para precisão cirúrgica.</p>
+                <button class="pixel-btn skin-btn magnetic-btn" data-type="cursor" data-id="lilbuttn" data-cost="20">COMPRAR (20 ¢)</button>
+            </div>
+
+            <div class="shop-card">
+                <h3>MIRA DE CANHÃO</h3>
+                <p>Mira holográfica. Causa uma grande explosão de 45 partículas ao acertar!</p>
+                <button class="pixel-btn skin-btn magnetic-btn" data-type="cursor" data-id="canhao" data-cost="45">COMPRAR (45 ¢)</button>
+            </div>
+
+            <div class="shop-card">
+                <h3 class="sandevistan-text">SANDEVISTAN</h3>
+                <p>Deixa seu ponteiro azul com rastro seccionado estilo Cyberpunk.</p>
+                <button class="pixel-btn skin-btn magnetic-btn" data-type="cursor" data-id="sandevistan" data-cost="60">COMPRAR (60 ¢)</button>
+            </div>
+        </div>
+
+               <!-- ABA 3: HABILIDADES (ITENS GANHOS NA CAIXA) -->
+        <div id="tab-abilities" class="shop-tab-content">
+            <div class="shop-card">
+                <span class="rarity-mini epic">ÉPICO</span>
+                <h3>THE ROLLER</h3>
+                <p>Carrinho 1.5x mais lento. Coleta alvos só passando por cima e deixa marcas de pneu!</p>
+                <button class="pixel-btn crate-equip-btn magnetic-btn" data-id="roller">BLOQUEADO (CAIXA)</button>
+            </div>
+
+            <div class="shop-card">
+                <span class="rarity-mini epic">ÉPICO</span>
+                <h3 class="gold-text">TOQUE DE MIDAS</h3>
+                <p>Transforma o alvo em ouro que despedaça e cai. 30% de chance de +2¢!</p>
+                <button class="pixel-btn crate-equip-btn magnetic-btn" data-id="midas">BLOQUEADO (CAIXA)</button>
+            </div>
+
+            <div class="shop-card">
+                <span class="rarity-mini epic">ÉPICO</span>
+                <h3 class="danger-text">CHASED</h3>
+                <p>Dá 2x ¢ por alvo, mas uma orbe policial te persegue. Se tocar, você perde!</p>
+                <button class="pixel-btn crate-equip-btn magnetic-btn" data-id="chased">BLOQUEADO (CAIXA)</button>
+            </div>
+
+            <div class="shop-card">
+                <span class="rarity-mini legendary">LENDÁRIO</span>
+                <h3 class="gold-text">MR %</h3>
+                <p>O mais raro do jogo! Chances de ganhar 2¢, 50¢, 100¢, 250¢ ou até 1.000¢ num clique!</p>
+                <button class="pixel-btn crate-equip-btn magnetic-btn" data-id="mrpercent">BLOQUEADO (CAIXA)</button>
+            </div>
+        </div>
+
+        <!-- ABA 4: PONTEIROS DEFINITIVOS -->
+        <div id="tab-ultimates" class="shop-tab-content">
+            <div class="shop-card">
+                <span class="rarity-mini epic">DEFINITIVO [ESPAÇO]</span>
+                <h3 class="epic-text">THE FIGHTER</h3>
+                <p>Onda de choque roxa que invoca 3 rodadas de combate (clicar, arrastar/destruir e digitar TARGET) + 5 alvos finais! (+25¢ ao vencer)</p>
+                <button class="pixel-btn skin-btn magnetic-btn" data-type="cursor" data-id="fighter" data-cost="150">COMPRAR (150 ¢)</button>
+            </div>
+
+            <div class="shop-card">
+                <span class="rarity-mini legendary">DEFINITIVO [ESPAÇO]</span>
+                <h3 class="danger-text">YOU'RE TOO SLOW.</h3>
+                <p>Crescimento exponencial! Quebra a realidade num gráfico em "L" e entra na dimensão branca de 20 alvos multiplicadores! (+25¢ ao vencer)</p>
+                <button class="pixel-btn skin-btn magnetic-btn" data-type="cursor" data-id="tooslow" data-cost="160">COMPRAR (160 ¢)</button>
+            </div>
+       
+            <div class="shop-card">
+                <span class="rarity-mini legendary">EVOLUTIVO [2 PASSIVAS]</span>
+                <h3 class="danger-text">THE CHOSEN ONE</h3>
+                <p>Evolui a cada 15 alvos através de 5 estágios (ondas, raios Tesla, rastro e múltiplos alvos) até despertar a forma Carmesim com chuva de sangue e 3x ¢!</p>
+                <button class="pixel-btn skin-btn magnetic-btn" data-type="cursor" data-id="chosenone" data-cost="175">COMPRAR (175 ¢)</button>
+            </div>
+        </div>
+        <!-- ABA 5: ALVOS -->
+        <div id="tab-targets" class="shop-tab-content">
+            <div class="shop-card">
+                <h3>ALVO CLÁSSICO</h3>
+                <p>O alvo padrão que estilhaça ao clicar.</p>
+                <button class="pixel-btn skin-btn magnetic-btn" data-type="target" data-id="default" data-cost="0">EQUIPADO</button>
+            </div>
+
+            <div class="shop-card">
+                <h3>N.A.V.I</h3>
+                <p>Logotipo da N.A.V.I (Pressure - Roblox).</p>
+                <button class="pixel-btn skin-btn magnetic-btn" data-type="target" data-id="navi" data-cost="25">COMPRAR (25 ¢)</button>
+            </div>
+
+            <div class="shop-card">
+                <h3>PETER ESTÁ EM PERIGO!</h3>
+                <p>O clássico meme do Peter Griffin na mira da sniper.</p>
+                <button class="pixel-btn skin-btn magnetic-btn" data-type="target" data-id="peter" data-cost="35">COMPRAR (35 ¢)</button>
+            </div>
+
+            <div class="shop-card">
+                <h3>ESQUIVO</h3>
+                <p>Alvo de arco e flecha: desliza rápido deixando rastro branco ao ser clicado!</p>
+                <button class="pixel-btn skin-btn magnetic-btn" data-type="target" data-id="esquivo" data-cost="50">COMPRAR (50 ¢)</button>
+            </div>
+
+            <div class="shop-card">
+                <h3>STUBBORN</h3>
+                <p>Não para quieto! Fica se movendo lentamente pela tela.</p>
+                <button class="pixel-btn skin-btn magnetic-btn" data-type="target" data-id="stubborn" data-cost="65">COMPRAR (65 ¢)</button>
+            </div>
+
+            <div class="shop-card">
+                <h3>ADIOS</h3>
+                <p>Desaparece lentamente em fade onde foi clicado enquanto outro surge rápido.</p>
+                <button class="pixel-btn skin-btn magnetic-btn" data-type="target" data-id="adios" data-cost="75">COMPRAR (75 ¢)</button>
+            </div>
+        </div>
+
+        <div class="menu-buttons row-buttons">
+            <button id="btn-next-match" class="pixel-btn play-hero-btn magnetic-btn">PRÓXIMA PARTIDA</button>
+            <button id="btn-shop-back" class="pixel-btn magnetic-btn">VOLTAR AO MENU</button>
+        </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings-screen" class="screen">
+        <h2 class="title-medium">SETTINGS</h2>
+        <p class="subtitle">Gerenciamento de Dados (LocalStorage)</p>
+        <div class="menu-buttons row-buttons">
+            <button id="btn-reset-save" class="pixel-btn danger-btn magnetic-btn">APAGAR SAVE</button>
+            <button id="btn-settings-back" class="pixel-btn magnetic-btn">VOLTAR</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

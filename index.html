@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miguel Gueryke - Desenvolvedor</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/navi.png">
+
+  <!-- Folha de Estilo -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Cenário Parallax -->
+  <div class="portfolio-parallax-grid" aria-hidden="true"></div>
+  <div class="portfolio-parallax-glow" aria-hidden="true"></div>
+    <!-- Cursor Customizado Interativo -->
+  <div id="portfolio-cursor" aria-hidden="true">
+    <div class="p-cursor-ring"></div>
+    <div class="p-cursor-dot"></div>
+    <div class="p-cursor-line top"></div>
+    <div class="p-cursor-line bottom"></div>
+    <div class="p-cursor-line left"></div>
+    <div class="p-cursor-line right"></div>
+  </div>
+
+  <!-- Link de acessibilidade para o teclado -->
+  <a href="#home" class="skip-link">Pular para a Home</a>
+
+  <!-- Navegação -->
+  <header id="topo" class="site-header" data-site-header>
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" aria-label="Miguel Gueryke - Página Inicial">
+        <img src="assets/navi.png" alt="" class="img">
+        <span class="brand-text">Miguel Gueryke<span class="brand-accent">.dev</span></span>
+      </a>
+
+      <!-- Controle checkbox invisível para menu mobile -->
+      <input
+        type="checkbox"
+        id="nav-toggle"
+        class="nav-toggle-input"
+        aria-label="Abrir ou fechar menu de navegação"
+        data-nav-checkbox
+      >
+      <label
+        for="nav-toggle"
+        class="nav-toggle-btn"
+        aria-controls="primary-navigation"
+        data-nav-toggle
+      >
+        <span class="hamburger-lines" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </label>
+
+      <nav
+        id="primary-navigation"
+        class="primary-nav"
+        aria-label="Navegação principal"
+        data-nav-menu
+      >
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#home" class="nav-link" data-nav-link>Início</a>
+          </li>
+          <li class="nav-item">
+            <a href="#sobre" class="nav-link" data-nav-link>Sobre</a>
+          </li>
+          <li class="nav-item">
+            <a href="#habilidades" class="nav-link" data-nav-link>Habilidades</a>
+          </li>
+          <li class="nav-item">
+            <a href="#projetos" class="nav-link" data-nav-link>Projetos</a>
+          </li>
+          <li class="nav-item">
+            <a href="#experiencia" class="nav-link" data-nav-link>Experiências</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contato" class="nav-link" data-nav-link>Contato</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Seção Home / Hero -->
+    <section id="home" class="info">
+      <div class="container info-grid">
+        <div class="info-content">
+          <span class="badge">Disponível para a produção de novos projetos!</span>
+          <p class="info-subtitle">
+            Olá, meu nome é <strong>Miguel Gueryke Rodrigues de Melo</strong> e sou aspirante a desenvolvedor de websites e gamedeveloper.
+          </p> 
+          <h1 class="info-title">"Se esforçar, obter, evoluir e prosperar"</h1>
+          <p class="info-text">
+            Estou sempre em busca de novas oportunidades para crescer profissionalmente, não importa o quão difíceis ou desafiantes elas sejam. Desde que no final eu consiga adquirir o conhecimento que busco para meu sucesso, sempre valerá a pena.
+          </p>
+          <div class="info-actions">
+            <a href="#projetos" class="btn btn-primary">Ver projetos</a>
+            <a href="#contato" class="btn btn-secondary">Entrar em contato</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Sobre -->
+    <section id="sobre" class="about">
+      <div class="container about-grid">
+        <div class="about-content">
+          <span class="badge">Conheça um pouco sobre mim:</span>
+          <h2 class="section-title">Como o meu interesse por programação e gamedev surgiu?</h2>
+          <p class="about-text">
+            Eu sempre me interessei por jogos desde criancinha. Sejam eles mobile ou por sites HTML. Principalmente aqueles de luta 2D, robôs e construção. O que todos tinham em comum? A maioria dos que eu gostava de jogar eram por sites de HTML. E é aí onde eu encontrei uma pequena pergunta: o que tem por trás disso e como isso funciona?
+          </p>
+          <p class="about-text">
+            Quando eu descobri que havia programação envolvida, percebi que eu poderia criar o que eu quisesse também... Apenas se eu soubesse programar. Cá estou eu! O SENAC vai me conceder um sonho (e um ótimo futuro)!
+          </p>
+          <div class="about-actions">
+            <a href="#habilidades" class="btn btn-secondary">Ver habilidades</a>
+          </div>
+        </div>
+
+        <div class="about-cards">
+          <article class="about-card">
+            <span class="card-tag">// HTML & CSS</span>
+            <h3 class="card-title">Os sites de navegador</h3>
+            <p class="card-text">Criação de estruturas e mecânicas no site, focada em agradar o usuário pela interatividade.</p>
+          </article>
+
+          <article class="about-card">
+            <span class="card-tag">// Jogos 2D</span>
+            <h3 class="card-title">Lógica & Interação</h3>
+            <p class="card-text">Explorar ideias de jogo, analisar a lógica e pôr em prática no código para desenvolver o jogo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  
+    <!-- Seção Habilidades -->
+    <section id="habilidades" class="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">// stack & ferramentas</span>
+          <h2 class="section-title">Minhas Habilidades</h2>
+          <p class="section-subtitle">
+            Tecnologias e conceitos que estou estudando e aplicando nos meus projetos.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3 class="skill-group-title">
+              <img src="assets/navi.png" alt="" class="img"> Desenvolvimento Web
+            </h3>
+            <ul class="skill-tags">
+              <li class="skill-tag">HTML5</li>
+              <li class="skill-tag">CSS3</li>
+              <li class="skill-tag">JavaScript</li>
+              <li class="skill-tag">Git & GitHub</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">
+              <img src="assets/navi.png" alt="" class="img"> Game Development
+            </h3>
+            <ul class="skill-tags">
+              <li class="skill-tag">Lógica de Programação</li>
+              <li class="skill-tag">Game Design</li>
+              <li class="skill-tag">Mecânicas & Física 2D</li>
+              <li class="skill-tag">LocalStorage & Sistemas</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Projetos -->
+    <section id="projetos" class="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">// portfólio</span>
+          <h2 class="section-title">Meus Projetos</h2>
+          <p class="section-subtitle">
+            Alguns dos trabalhos, estudos e protótipos que venho desenvolvendo na web e em jogos.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+                    <!-- Projeto 1: Click The Target! -->
+          <article class="project-card project-card-ctt">
+            <div class="project-top">
+              <span class="project-category">Game Dev · v0.0 (alpha)</span>
+              <span class="project-status status-live">Jogável</span>
+            </div>
+            <h3 class="project-title">Click The Target!</h3>
+            <p class="project-desc">
+              Jogo arcade de reflexo, risco e recompensa feito do zero em HTML5, CSS3 e JavaScript puro. Conta com sistema de loja, caixa surpresa, ponteiros definitivos, emblemas e salvamento local.
+            </p>
+            <ul class="project-tech">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>LocalStorage</li>
+            </ul>
+            <div class="project-links">
+              <a href="click-the-target/index.html" class="btn btn-primary btn-sm">Jogar Agora</a>
+            </div>
+          </article>
+
+
+          <!-- Projeto 2: Portfólio Pessoal -->
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-category">Web Dev</span>
+              <span class="project-status">Ativo</span>
+            </div>
+            <h3 class="project-title">Portfólio Pessoal</h3>
+            <p class="project-desc">
+              Site pessoal construído com HTML5 semântico e CSS moderno, focado em acessibilidade, design responsivo e navegação dinâmica.
+            </p>
+            <ul class="project-tech">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>Design Tokens</li>
+            </ul>
+            <div class="project-links">
+              <a href="#home" class="btn btn-secondary btn-sm">Topo da página</a>
+            </div>
+          </article>
+
+          <!-- Projeto 3: Paper Fighters! -->
+          <article class="project-card project-card-placeholder">
+            <div class="project-top">
+              <span class="project-category">Em breve</span>
+              <span class="project-status">Conceito</span>
+            </div>
+            <h3 class="project-title">Paper Fighters!</h3>
+            <p class="project-desc">
+              Num mundo onde os maiores guerreiros se unem, você pode ser um deles! Escolha o personagem que achar melhor, batalhe e use diversas estratégias para derrotar seu oponente e conseguir moedas para comprar upgrades e habilidades.
+            </p>
+            <ul class="project-tech">
+              <li>Luta 2D</li>
+              <li>Game Design</li>
+              <li>Em Construção</li>
+            </ul>
+            <div class="project-links">
+              <a href="#contato" class="btn btn-secondary btn-sm">Sugerir ideia</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Seção Experiências -->
+    <section id="experiencia" class="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">// trajetória</span>
+          <h2 class="section-title">Experiências & Formação</h2>
+          <p class="section-subtitle">
+            Minha evolução prática nos estudos, projetos independentes e desenvolvimento técnico.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <!-- Item 1 -->
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date">2026 — Atual</span>
+                <span class="timeline-role">Projetos Independentes</span>
+              </div>
+              <h3 class="timeline-title">Desenvolvedor Web & Game Dev (Em formação)</h3>
+              <p class="timeline-desc">
+                Criação de interfaces responsivas com HTML5 e CSS3 e desenvolvimento de jogos 2D interativos no navegador, aplicando lógica de programação e boas práticas de estruturação.
+              </p>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date">2025 — Atual</span>
+                <span class="timeline-role">Estudos & Prática</span>
+              </div>
+              <h3 class="timeline-title">Fundamentos de Programação e Design</h3>
+              <p class="timeline-desc">
+                Aprofundamento em estrutura semântica, versionamento com Git/GitHub, acessibilidade web e conceitos iniciais de mecânicas e arquitetura de jogos.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Contato -->
+    <section id="contato" class="contact">
+      <div class="container contact-grid">
+        <!-- Coluna da esquerda: Texto e Links Diretos -->
+        <div class="contact-info">
+          <span class="badge">// vamos conversar</span>
+          <h2 class="section-title">Entre em Contato</h2>
+          <p class="section-subtitle">
+            Tem algum projeto em mente, oportunidade ou quer trocar uma ideia sobre desenvolvimento web e jogos? Mande uma mensagem!
+          </p>
+
+          <ul class="contact-links">
+            <li>
+              <a href="mailto:miguel.gueryke@gmail.com" class="contact-link-card">
+                <span class="contact-label">E-mail</span>
+                <span class="contact-value">miguel.gueryke@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="contact-link-card">
+                <span class="contact-label">WhatsApp · Miguel Gueryke</span>
+                <span class="contact-value">(34) 99631-1248</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coluna da direita: Formulário -->
+                <!-- Coluna da direita: Formulário Funcional -->
+        <form class="contact-form" id="portfolio-contact-form" action="https://web3forms.com" method="POST">
+          <!-- Cole sua Access Key do Web3Forms no value abaixo -->
+          <input type="hidden" name="access_key" value="c4910c3c-2eb1-44c9-860a-137f78c57eac">
+          <input type="hidden" name="subject" value="Nova mensagem do Portfólio - Miguel Gueryke">
+          <input type="hidden" name="from_name" value="Portfólio Miguel.dev">
+
+          <div class="form-group">
+            <label for="nome" class="form-label">Seu nome</label>
+            <input type="text" id="nome" name="name" class="form-input" placeholder="Ex: João Silva" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">Seu e-mail</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="joao@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="mensagem" class="form-label">Mensagem</label>
+            <textarea id="mensagem" name="message" rows="4" class="form-input form-textarea" placeholder="Escreva sua mensagem aqui..." required></textarea>
+          </div>
+
+          <button type="submit" id="contact-submit-btn" class="btn btn-primary">Enviar mensagem</button>
+          <p id="contact-form-status" class="form-status" aria-live="polite"></p>
+        </form>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 <strong>Miguel Gueryke</strong>. Todos os direitos reservados.</p>
+      <a href="#topo" class="footer-top-link">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
